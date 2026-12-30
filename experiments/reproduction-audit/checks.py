@@ -66,7 +66,7 @@ C8, DRUM, LEVER = "8 crews, alternating", "drums, 20 cm radius", "levers, 20 cm 
 NOT_COVERED = {
     "Cinema 01": "an illustrated synthesis with no computed result",
     "Reproduction audit": "this audit",
-    "Muon ramp search": "downloads a published figure and takes about 10 CPU minutes",
+    "Muon ramp search": "downloads a published figure and takes about 16 CPU minutes; compared by hand",
 }
 
 EXPERIMENTS = [
@@ -224,7 +224,7 @@ EXPERIMENTS = [
              (REG, "(8 min → [[19.76]] y, 15 min → [[37.01]] y)", r"8 min -> " + F + r" y, 15 min -> " + F),
              (REG, "inside the ~[[110.8]] m analytical bound", r"bound: 8 min -> " + F),
              (REG, "[[207.7]] m bound at 15 min; [[47.9]] m at", r"15 min -> " + F + r" m; at .* 8 min -> " + F),
-             (REG, "simulated threshold [[105]]-[[109]] m", r"(105):[1-9]\d*  (109):0"),
+             (REG, "simulated threshold [[105]]-[[109]] m", r"(105) m:[1-9]\d*  (109) m:0"),
              (REG, "([[0]] of [[55]] back in a shift at 150 m bays",
               lambda o: o.find(r"h= 73.30 m   8 min  shared, bays 150 m dep= 60 top= (\d+) ret= +(\d+)")[::-1])],
          known=[("experiments/return-traffic/README.md", "Δ = 15, bays 200 m: 14.4–[[27.2]] min",
@@ -274,7 +274,8 @@ EXPERIMENTS = [
               lambda o: o.find(r"dress=" + F) + o.find(r"obstruct=" + F)),
              (REG, "jointly [[64.1]]% of envelope width", r"VOI joint " + F),
              (REG, "adversarial interval [3.46%, [[15.92]]%]", r"interval=\[[\d.]+," + F)],
-         known=[(REG, "adversarial interval [[[3.46]]%,", r"interval=\[" + F, "MUT"),
+         known=[(REG, "adversarial interval [[[3.46]]%,", r"interval=\[" + F,
+                 "scipy version: 1.11.4, 1.12.0 and 1.13.1 give 3.46; 1.14.1, 1.18.0 and 1.18.1 give 3.49"),
                 (REG, "moves S by [[3.25]] pp", lambda o: [-(lambda v: v[2] - v[0])(o.find("dress: " + F + " " + F + " " + F))],
                  "difference of two rounded values")],
          mutations=[("bedrock.py", "230.3,146.6", "230.3,147.0")]),

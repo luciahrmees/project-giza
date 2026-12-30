@@ -77,6 +77,21 @@ class Runs(unittest.TestCase):
             self.assertEqual(audit.mutate(folder, row("EXP-001")), [])
             self.assertEqual(audit.check(folder, row("EXP-001"))[1], [])
 
+    def test_a_row_that_already_fails_does_not_count_as_catching(self):
+        with tempfile.TemporaryDirectory() as folder:
+            Path(folder, "in.txt").write_text("1", encoding="utf-8")
+            broken = dict(id="x", run=["exit 3"], numbers=[], mutations=[("in.txt", "1", "2")])
+            self.assertIn("before any change", audit.mutate(folder, broken)[0])
+
+    def test_a_mutation_leaves_no_output_behind(self):
+        with tempfile.TemporaryDirectory() as folder:
+            Path(folder, "in.txt").write_text("v=1\n", encoding="utf-8")
+            copies = dict(id="x", run=["cp in.txt out.txt; cat out.txt"],
+                          numbers=[("in.txt", "v=", lambda o: [])],
+                          mutations=[("in.txt", "v=1", "w=2")])
+            self.assertEqual(audit.mutate(folder, copies), [])
+            self.assertEqual(Path(folder, "out.txt").read_text(encoding="utf-8"), "v=1\n")
+
     def test_a_failing_command_fails_the_row(self):
         with tempfile.TemporaryDirectory() as folder:
             got = audit.check(folder, dict(run=["exit 3"], numbers=[]))

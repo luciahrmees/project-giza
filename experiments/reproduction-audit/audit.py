@@ -150,20 +150,26 @@ def uncovered(registry):
 
 
 def mutate(root, row):
-    """Apply each mutation alone. Returns those the check did not notice."""
+    """Apply each mutation alone. Returns those the check did not notice.
+
+    The row must pass first: a row that already fails would seem to catch anything.
+    """
+    before = check(root, row)[1]
+    if before:
+        return [f"fails before any change: {line}" for line in before]
     missed = []
     for path, old, new in row["mutations"]:
-        file = Path(root) / path
-        text = file.read_text(encoding="utf-8")
-        if old not in text:
-            missed.append(f"{path}: {old} not found")
-            continue
-        file.write_text(text.replace(old, new, 1), encoding="utf-8")
-        try:
-            if not check(root, row)[1]:
+        # A copy for each change: scripts write files that other rows read.
+        with tempfile.TemporaryDirectory(prefix="giza-mutation-") as folder:
+            copy = Path(folder, "copy")
+            shutil.copytree(root, copy, symlinks=True)
+            text = (copy / path).read_text(encoding="utf-8")
+            if old not in text:
+                missed.append(f"{path}: {old} not found")
+                continue
+            (copy / path).write_text(text.replace(old, new, 1), encoding="utf-8")
+            if not check(copy, row)[1]:
                 missed.append(f"{path}: {old} -> {new}")
-        finally:
-            file.write_text(text, encoding="utf-8")
     return missed
 
 
