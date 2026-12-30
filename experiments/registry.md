@@ -120,3 +120,7 @@ Documentary analysis of Papyrus Jarf B, days 26–27, with an investigation boar
 ## Gabriel's tools on the hauling lane (issue #14)
 
 [Report](lane-tools/README.md) · `python3 experiments/lane-tools/compare.py --check` (stdlib, seeded). Compares drums in series, paired levers and small pyramids first, all credited to Gabriel Correa Soares, with eight alternating crews at equal workforce. Drums tie at a one-minute reset and fall behind at two. The reset time is not measured. Provisional, needs human review; maintainer to assign registry ID.
+
+## Two-corner levels: were course errors passed upward?
+
+[Report](two-corner-levels/README.md) · [protocol](two-corner-levels/PROTOCOL.md) · `python3 experiments/two-corner-levels/corners.py --check` (numpy, seeded). Reads the southwest column of Petrie's Plate VIII, unused here until now, and compares it with the northeast. Over courses 58 to 201 the corners differ by 21 mm per course (SD), of which 3.9 mm (95% upper limit 5.5 mm) is passed to the courses above. No correction to a fixed level is seen within about 32 courses. The planned main test failed its false alarm check and is not used. The tier test for HYP-GC is uninformative. Lists 12 errors in the northeast column of `twin/model.js`, left unchanged. No ramp or lift is favoured. Provisional, needs human review; maintainer to assign registry ID.

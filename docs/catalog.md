@@ -134,7 +134,7 @@ Chapter VI of The Pyramids and Temples of Gizeh. Base dimensions, foundation soc
 
 [Evidence register](../research/evidence.json) · EVD-006
 
-Related work · [docs/12-inside.md](../docs/12-inside.md) · [docs/15-twin.md](../docs/15-twin.md) · [docs/20-shafts.md](../docs/20-shafts.md) · [docs/sources.md](../docs/sources.md) · [research/evidence.json](../research/evidence.json) · [twin/model.js](../twin/model.js)
+Related work · [docs/12-inside.md](../docs/12-inside.md) · [docs/15-twin.md](../docs/15-twin.md) · [docs/20-shafts.md](../docs/20-shafts.md) · [docs/sources.md](../docs/sources.md) · [experiments/two-corner-levels/README.md](../experiments/two-corner-levels/README.md) · [research/evidence.json](../research/evidence.json) · [twin/model.js](../twin/model.js)
 
 ### Plate VIII · Heights of the masonry courses
 
@@ -146,7 +146,17 @@ Northeast and southwest corner heights. The model extends the northeast measurem
 
 [Evidence register](../research/evidence.json) · EVD-005
 
-Related work · [docs/15-twin.md](../docs/15-twin.md) · [docs/21-shaft-blocks.md](../docs/21-shaft-blocks.md) · [experiments/gc/README.md](../experiments/gc/README.md) · [research/evidence.json](../research/evidence.json) · [twin/model.js](../twin/model.js) · [twin/shaft-lab.js](../twin/shaft-lab.js)
+Related work · [experiments/two-corner-levels/README.md](../experiments/two-corner-levels/README.md) · [docs/15-twin.md](../docs/15-twin.md) · [docs/21-shaft-blocks.md](../docs/21-shaft-blocks.md) · [experiments/gc/README.md](../experiments/gc/README.md) · [research/evidence.json](../research/evidence.json) · [twin/model.js](../twin/model.js) · [twin/shaft-lab.js](../twin/shaft-lab.js)
+
+### Corrected Great Pyramid course elevations
+
+Ronald Birdsall · 2003
+
+A transcription of Petrie’s Plate VIII from two original printings, with notes on unclear digits and likely slips. It covers the northeast and southwest corners.
+
+[Open table](<https://www.ronaldbirdsall.com/gizeh/errata/levels.html>)
+
+Related work · [experiments/two-corner-levels/README.md](../experiments/two-corner-levels/README.md)
 
 ### Plate XIII · King’s Chamber walls
 
@@ -188,7 +198,9 @@ Georges Goyon · 1978
 
 A comparison of course counts and elevations in the Bulletin de l’Institut français d’archéologie orientale 78. The article starts on PDF page 4.
 
-[Open PDF](<https://gizamedia.rc.fas.harvard.edu/documents/goyon_bifao_78_1978.pdf#page=4>)
+[Open PDF](<https://gizamedia.rc.fas.harvard.edu/documents/goyon_bifao_78_1978.pdf#page=4>) · [Archived copy](<https://d1g9lvwdq3dcse.cloudfront.net/documents/goyon_bifao_78_1978.pdf>)
+
+Related work · [experiments/two-corner-levels/README.md](../experiments/two-corner-levels/README.md)
 
 ### Muon detection of the Big Void
 
@@ -331,6 +343,16 @@ Check the estimated bedrock volume against the area enclosed by each contour. In
 Related work · [docs/11-bedrock.md](../docs/11-bedrock.md)
 
 ## Engineering
+
+### On the infeasibility of sequential control in pyramidal construction
+
+Bee Rosa Davis · 2026 · preprint
+
+Argues that a chain of courses, each set from the one below, could not reach the precision of Khufu’s pyramid. Not peer reviewed. Only the abstract was read for this project.
+
+[Open record](<https://zenodo.org/records/20123423>)
+
+Related work · [experiments/two-corner-levels/README.md](../experiments/two-corner-levels/README.md)
 
 ### Building in Egypt
 

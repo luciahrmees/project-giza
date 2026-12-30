@@ -238,6 +238,24 @@
     "files": [
       "courses.gif",
       "plate8"
+    ],
+    "see": [
+      "experiments/two-corner-levels/README.md"
+    ]
+  },
+  {
+    "id": "birdsall-levels",
+    "topic": "Architecture",
+    "kind": "Analysis",
+    "title": "Corrected Great Pyramid course elevations",
+    "by": "Ronald Birdsall · 2003",
+    "description": "A transcription of Petrie’s Plate VIII from two original printings, with notes on unclear digits and likely slips. It covers the northeast and southwest corners.",
+    "links": {
+      "Open table": "https://www.ronaldbirdsall.com/gizeh/errata/levels.html"
+    },
+    "keywords": "Petrie plate 8 course heights SW NE errata transcription",
+    "see": [
+      "experiments/two-corner-levels/README.md"
     ]
   },
   {
@@ -297,11 +315,30 @@
     "by": "Georges Goyon · 1978",
     "description": "A comparison of course counts and elevations in the Bulletin de l’Institut français d’archéologie orientale 78. The article starts on PDF page 4.",
     "links": {
-      "Open PDF": "https://gizamedia.rc.fas.harvard.edu/documents/goyon_bifao_78_1978.pdf#page=4"
+      "Open PDF": "https://gizamedia.rc.fas.harvard.edu/documents/goyon_bifao_78_1978.pdf#page=4",
+      "Archived copy": "https://d1g9lvwdq3dcse.cloudfront.net/documents/goyon_bifao_78_1978.pdf"
     },
     "keywords": "BIFAO Khéops French layers",
     "files": [
       "goyon_bifao_78_1978.pdf"
+    ],
+    "see": [
+      "experiments/two-corner-levels/README.md"
+    ]
+  },
+  {
+    "id": "davis-sequential",
+    "topic": "Engineering",
+    "kind": "Paper",
+    "title": "On the infeasibility of sequential control in pyramidal construction",
+    "by": "Bee Rosa Davis · 2026 · preprint",
+    "description": "Argues that a chain of courses, each set from the one below, could not reach the precision of Khufu’s pyramid. Not peer reviewed. Only the abstract was read for this project.",
+    "links": {
+      "Open record": "https://zenodo.org/records/20123423"
+    },
+    "keywords": "levelling leveling datum error accumulation random walk",
+    "see": [
+      "experiments/two-corner-levels/README.md"
     ]
   },
   {

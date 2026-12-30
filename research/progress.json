@@ -9,7 +9,7 @@
       "lab": "interior.html",
       "record": {
         "level": 2,
-        "detail": "Exposed rock is reported on three faces. Petrie’s northeast survey gives us 203 provisional course heights. Neither tells us the shape of the buried hill."
+        "detail": "Exposed rock is reported on three faces. Petrie’s survey gives us 203 provisional course heights at the northeast corner and 201 at the southwest. Neither tells us the shape of the buried hill."
       },
       "calculation": {
         "level": 2,
@@ -769,10 +769,11 @@
       "id": "lines",
       "area": "finish",
       "title": "Surveying during construction",
-      "study": "docs/01-problem.md",
+      "study": "experiments/two-corner-levels/README.md",
       "lab": "twin.html",
-      "result": "The model uses one ideal reference square. Temporary works and mobile equipment could obscure the lines a surveyor needs.",
-      "next": "Which reference points must stay visible while the corners and outer faces are completed?"
+      "result": "Petrie’s levels at two opposite corners differ by about 21 mm per course. In the fitted model, no more than 5.5 mm per course (95% limit) was passed to the courses above. No model here says how level was shared across the terrace. Temporary works could obscure the lines a surveyor needs.",
+      "next": "Which reference points must stay visible while the corners and outer faces are completed?",
+      "source": "petrie-viii"
     },
     {
       "id": "maintenance",
