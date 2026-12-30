@@ -121,3 +121,7 @@ Documentary analysis of Papyrus Jarf B, days 26–27, with an investigation boar
 ## Gabriel's tools on the hauling lane (issue #14)
 
 [Report](lane-tools/README.md) · `python3 experiments/lane-tools/compare.py --check` (stdlib, seeded). Compares drums in series, paired levers and small pyramids first, all credited to Gabriel Correa Soares, with eight alternating crews at equal workforce. Drums tie at a one-minute reset and fall behind at two. The reset time is not measured. Provisional, needs human review; maintainer to assign registry ID.
+
+## Reproduction audit of this registry
+
+[Report](reproduction-audit/README.md) · `python3 experiments/reproduction-audit/audit.py` (Python 3.12, Node 22, about half a minute of CPU). Repeats the experiments above and compares their headline numbers with the text. It changes no result. One finding needs a decision by the author or a maintainer: the human-ballast comparison uses 465 N per person, above the 200 N used elsewhere. Provisional, needs human review; maintainer to assign registry ID.
