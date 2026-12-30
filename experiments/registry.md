@@ -1,6 +1,8 @@
 # EXP-001 • Ideal lift | exploratory
 Question: how much gravitational work moves a uniform solid square pyramid’s mass from base elevation into place? Linear width b(1-z/H) implies slice area proportional to (1-z/H)^2. Integration gives centroid H/4. E=MgH/4. Compare to independent midpoint quadrature; deterministic, no seed. Inputs in experiment.py are provisional scenario assumptions from planning, not verified measurements. Outputs in web/run.json include one-at-a-time sensitivity, not confidence intervals. Excludes quarry elevations, bedrock, voids, losses, horizontal movement and all logistics. Not a historical lower bound or manpower estimate. Independent external review pending.
 
+**Before the Node commands below:** install the pinned packages once, from the repository root, with `cd twin && npm ci --ignore-scripts`. T-004 to T-012 and the HYP-GC tests stop without them.
+
 ## EXP-003B · The invisible interior
 
 Interactive scenario: `web/interior.html`. Run `node test_interior.cjs` for 54 geometric configurations, including 38,070 equal-density rays, symmetry checks and independent numerical volume and moment integration. See the model assumptions on the page. No real detector observations are used.
