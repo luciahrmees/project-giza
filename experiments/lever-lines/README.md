@@ -129,7 +129,7 @@ python3 experiments/lever-lines/check.py compare experiments/lever-lines/raw/dra
 
 ## Limits
 
-- Nothing moves stone sideways along a step. The verdict rests on that.
+- Nothing moves stone sideways along a step. The verdict rests on that. A follow-up, [step transfer](../step-transfer/README.md), tests it.
 - Whether people can stand and work on the steps is not tested.
 - Time on the way up is paid to the crew but does not delay the block reaching the top.
 - A lever lift rests on one modern trial, known to us second-hand.

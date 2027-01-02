@@ -104,7 +104,8 @@ export function strips(rises, widths, sizes) {
 
 const COLS = 220, MEASURED = 6000; // stages at most, blocks measured after the warm-up
 
-// The rules as one route uses them. lv = { S, G, D, U, O, chain, overRamp, cap, seed, cache, random }.
+// The rules as one route uses them. lv = { S, G, D, U, O, chain, overRamp, cap, oneFace, bench, extraHours, seed, cache, random }.
+// oneFace and bench are for experiments/step-transfer/PLAN.md. Without them nothing changes.
 // limit is the height where levers take over. Staging starts at the first course at or above it.
 export function leverRules(p, cs, limit, lv, { side, width }) {
   const block = Math.sqrt(p.footprint); // a square block
@@ -117,7 +118,11 @@ export function leverRules(p, cs, limit, lv, { side, width }) {
   // Lines on half the perimeter, or only across the width of the ramp at the handover.
   const spacing = lv.G ? block + 2 * p.reach : p.leverSpace;
   // lv.cap (added after the first results): never more than this many lines at any height.
-  const lines = (z) => Math.min(lv.cap ?? Infinity, lineCount(lv.overRamp ? Math.min(width(limit), side(z)) : 2 * side(z), spacing));
+  // lv.oneFace: lines stand on the face with the ramp only, so at most what fits on that face at height z.
+  const span = (z) => (lv.overRamp ? Math.min(width(limit), side(z)) : lv.oneFace ? side(z) : 2 * side(z));
+  // lv.cap may also be a function of the height z (experiments/step-transfer, added after the first results).
+  const capAt = typeof lv.cap === "function" ? lv.cap : () => lv.cap ?? Infinity;
+  const lines = (z) => Math.min(capAt(z), lineCount(span(z), spacing));
   function uneven(times) {
     const key = `${lv.seed}|${p.spread}|${times.join()}`;
     cache.map ??= new Map();
@@ -144,11 +149,16 @@ export function leverRules(p, cs, limit, lv, { side, width }) {
     // A hand to hand chain pays a crew at every stage for the whole interval. Else one crew stays with
     // its block and, under D, walks back down the stairs.
     const crewSeconds = lv.chain ? c.times.length * c.interval : c.up + (lv.D ? p.walk * c.rise : 0);
-    return { lines: lines(z), minutes: c.interval / 60, hours: (crewSeconds * team) / 3600 };
+    // lv.extraHours, if given, adds person-hours for each block (a crew that moves it along the step).
+    const extra = lv.extraHours ? lv.extraHours(z) : 0;
+    return { lines: lines(z), minutes: c.interval / 60, hours: (crewSeconds * team) / 3600 + extra };
   }
   // Shares of core and casing left out of a course on the two lever faces, set last (O).
   function omitted(c) {
-    const i = cs.indexOf(c) - first, strip = strips(heights, faceWidths, faces)[i];
+    const i = cs.indexOf(c) - first;
+    let strip = strips(heights, faceWidths, faces)[i];
+    // lv.bench (metres): a bench at the handover sets back one face by that much, for every course above it.
+    if (lv.bench) strip += lv.bench * faceWidths[i] * heights[i];
     const core = Math.min(c.core, Math.round((strip * (1 - p.mortar)) / c.coreVolume));
     return [c.core ? core / c.core : 0, c.casing ? 0.5 : 0];
   }
