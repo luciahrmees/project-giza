@@ -809,6 +809,12 @@
   ],
   "findings": [
     {
+      "pr": 57,
+      "title": "One narrow step is too close to call",
+      "id": "transfer",
+      "text": "Ramp then levers was fastest in 264 of 500 cases when one step fed the lever crews, and in 242 after corrections. It needed more than 250. A wider bench reached 350."
+    },
+    {
       "pr": 55,
       "title": "One pier instead of a full bed",
       "id": "bed",
