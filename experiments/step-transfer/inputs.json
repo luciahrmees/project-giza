@@ -1,0 +1,11 @@
+{
+ "note": "New inputs of the step-transfer study, drawn from their own stream with seed 4502, in this order for each draw. Same schema as experiments/whole-build/inputs.json. All are assumed. No measured value was found.",
+ "inputs": [
+  {"id": "stepStart", "name": "Starting pull over steady pull", "unit": "times", "low": 1.0, "high": 1.5, "scale": "lin", "label": "assumed", "source": "No measured value found", "note": "Each move along the step starts from rest.", "group": "step"},
+  {"id": "stepPace", "name": "Hauling speed on a step, share of the speed on a ramp", "unit": "share", "low": 0.5, "high": 1.0, "scale": "lin", "label": "assumed", "source": "No measured value found", "note": "Single file beside a drop.", "group": "step"},
+  {"id": "pryPace", "name": "Prying speed, times the published sideways move", "unit": "times", "low": 0.5, "high": 1.5, "scale": "lin", "label": "assumed", "source": "Base value: Hodges, as reported by De Haan 2009, p. 6", "note": "Base is 190 mm in 20 s for 2.5 t.", "group": "step"},
+  {"id": "handoff", "name": "Stopping a block at its line and freeing the ropes or levers", "unit": "min", "low": 1, "high": 5, "scale": "lin", "label": "assumed", "source": "No measured value found", "note": "", "group": "step"},
+  {"id": "pitch", "name": "Step length for one puller in single file", "unit": "m", "low": 0.7, "high": 1.2, "scale": "lin", "label": "assumed", "source": "No measured value found", "note": "", "group": "step"},
+  {"id": "pass", "name": "Spare width of a bench beyond two blocks", "unit": "m", "low": 0.4, "high": 1.2, "scale": "lin", "label": "assumed", "source": "No measured value found", "note": "Only for the bench runs.", "group": "step"}
+ ]
+}
